@@ -1,0 +1,6 @@
+/home/gligo/stm32-projects/gimbalProject/build/CMakeFiles/STM32g474MET6Gimbal.dir
+/home/gligo/stm32-projects/gimbalProject/build/CMakeFiles/edit_cache.dir
+/home/gligo/stm32-projects/gimbalProject/build/CMakeFiles/rebuild_cache.dir
+/home/gligo/stm32-projects/gimbalProject/build/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
+/home/gligo/stm32-projects/gimbalProject/build/cmake/stm32cubemx/CMakeFiles/edit_cache.dir
+/home/gligo/stm32-projects/gimbalProject/build/cmake/stm32cubemx/CMakeFiles/rebuild_cache.dir

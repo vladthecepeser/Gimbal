@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/gligo/stm32-projects/gimbalProject/build/cmake_install.cmake",
+		"/home/gligo/stm32-projects/gimbalProject/build/cmake/stm32cubemx/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
