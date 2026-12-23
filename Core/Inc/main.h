@@ -77,6 +77,8 @@ void Error_Handler(void);
 #define IMU1_INT_Pin LL_GPIO_PIN_3
 #define IMU1_INT_GPIO_Port GPIOA
 #define IMU1_INT_EXTI_IRQn EXTI3_IRQn
+#define IMU1_CS_Pin LL_GPIO_PIN_4
+#define IMU1_CS_GPIO_Port GPIOA
 #define IMU2_INT_Pin LL_GPIO_PIN_12
 #define IMU2_INT_GPIO_Port GPIOB
 #define IMU2_INT_EXTI_IRQn EXTI15_10_IRQn
