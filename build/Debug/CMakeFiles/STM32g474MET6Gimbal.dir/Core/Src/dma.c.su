@@ -1,0 +1,6 @@
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1667:26:__NVIC_GetPriorityGrouping	4	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1679:22:__NVIC_EnableIRQ	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1809:22:__NVIC_SetPriority	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1856:26:NVIC_EncodePriority	40	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_bus.h:243:22:LL_AHB1_GRP1_EnableClock	24	static
+/home/gligo/stm32-projects/gimbal/Core/Src/dma.c:39:6:MX_DMA_Init	8	static

@@ -1,0 +1,17 @@
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:2023:22:void LL_TIM_EnableCounter(TIM_TypeDef*)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:2099:22:void LL_TIM_SetUpdateSource(TIM_TypeDef*, uint32_t)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:3954:22:void LL_TIM_SetClockSource(TIM_TypeDef*, uint32_t)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:4007:22:void LL_TIM_SetTriggerOutput(TIM_TypeDef*, uint32_t)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:4057:22:void LL_TIM_SetSlaveMode(TIM_TypeDef*, uint32_t)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:4087:22:void LL_TIM_SetTriggerInput(TIM_TypeDef*, uint32_t)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:5455:22:void LL_TIM_ClearFlag_UPDATE(TIM_TypeDef*)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:5921:22:void LL_TIM_EnableIT_UPDATE(TIM_TypeDef*)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:6586:22:void LL_TIM_GenerateEvent_UPDATE(TIM_TypeDef*)	16	static
+/usr/include/newlib/c++/14.2.1/bits/atomic_base.h:109:3:constexpr std::memory_order std::operator&(memory_order, __memory_order_modifier)	16	static
+/usr/include/newlib/c++/14.2.1/atomic:108:5:void std::atomic<bool>::store(bool, std::memory_order)	24	static
+/usr/include/newlib/c++/14.2.1/atomic:116:5:bool std::atomic<bool>::load(std::memory_order) const	24	static
+/home/gligo/stm32-projects/gimbal/App/main.cpp:22:6:void {anonymous}::startPwmClock()	40	static
+/home/gligo/stm32-projects/gimbal/App/main.cpp:49:6:void App_Init()	8	static
+/home/gligo/stm32-projects/gimbal/App/main.cpp:57:6:void App_OnMainTick()	4	static
+/home/gligo/stm32-projects/gimbal/App/main.cpp:62:6:void App_RunOnce()	40	static
+/home/gligo/stm32-projects/gimbal/App/main.cpp:85:6:void App_OnFocTick()	32	static

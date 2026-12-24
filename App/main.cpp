@@ -1,0 +1,96 @@
+#include "app.h"
+#include "control_tasks.hpp"
+#include "main.h"
+#include <atomic>
+
+namespace {
+
+using gimbal::Axis;
+constexpr Axis axes[] = {Axis::pitch, Axis::roll, Axis::yaw};
+constexpr uint32_t alignmentMilliseconds = 500;
+volatile uint32_t mainTicks = 0;
+uint32_t servicedTick = 0;
+uint32_t alignmentStart = 0;
+bool aligning = false;
+std::atomic<bool> calibrated{false};
+
+// Foreground writes the inactive slot and publishes all axes together.
+// The single-core FOC ISR runs to completion before foreground can reuse it.
+gimbal::MotorCommands commands[2]{};
+std::atomic<unsigned> activeSlot{0};
+
+void startPwmClock()
+{
+    // RM0440 tables 267 and 291. TIM2 UG starts all three PWM counters on
+    // ITR1. Thereafter TIM2 counts TIM1 updates on ITR0, dividing 5 kHz by 5.
+    TIM_TypeDef *const pwmTimers[] = {TIM1, TIM8, TIM20};
+    for (auto *timer : pwmTimers) {
+        LL_TIM_SetTriggerInput(timer, LL_TIM_TS_ITR1);
+        LL_TIM_SetSlaveMode(timer, LL_TIM_SLAVEMODE_TRIGGER);
+    }
+    LL_TIM_SetTriggerOutput(TIM1, LL_TIM_TRGO_UPDATE);
+    LL_TIM_SetTriggerInput(TIM2, LL_TIM_TS_ITR0);
+    LL_TIM_SetClockSource(TIM2, LL_TIM_CLOCKSOURCE_EXT_MODE1);
+    LL_TIM_SetTriggerOutput(TIM2, LL_TIM_TRGO_RESET);
+    LL_TIM_SetUpdateSource(TIM2, LL_TIM_UPDATESOURCE_COUNTER);
+
+    // Discard the UIF flags left by MX initialization. URS keeps the single
+    // TIM2 startup pulse from counting as the first main-loop deadline.
+    LL_TIM_ClearFlag_UPDATE(TIM1);
+    LL_TIM_ClearFlag_UPDATE(TIM2);
+    LL_TIM_EnableIT_UPDATE(TIM1);
+    LL_TIM_EnableIT_UPDATE(TIM2);
+    LL_TIM_EnableCounter(TIM2);
+    LL_TIM_GenerateEvent_UPDATE(TIM2);
+}
+
+} // namespace
+
+void App_Init(void)
+{
+    App_InitSensorEvents();
+    startPwmClock();
+    aligning = gimbal::beginMotorAlignment();
+    alignmentStart = mainTicks;
+}
+
+void App_OnMainTick(void)
+{
+    mainTicks = mainTicks + 1U;
+}
+
+void App_RunOnce(void)
+{
+    const uint32_t tick = mainTicks;
+    const uint32_t elapsed = tick - servicedTick;
+    if (elapsed == 0) {
+        return;
+    }
+    servicedTick = tick;
+
+    bool calibrationFinished = false;
+    if (aligning && tick - alignmentStart >= alignmentMilliseconds) {
+        aligning = false;
+        calibrationFinished = gimbal::finishMotorCalibration();
+    }
+
+    const unsigned next = 1U - activeSlot.load(std::memory_order_relaxed);
+    commands[next] = gimbal::calculateMotorCommands(elapsed);
+    activeSlot.store(next, std::memory_order_release);
+    if (calibrationFinished) {
+        calibrated.store(true, std::memory_order_release);
+    }
+}
+
+void App_OnFocTick(void)
+{
+    if (!calibrated.load(std::memory_order_acquire)) {
+        return;
+    }
+    const auto &current = commands[activeSlot.load(std::memory_order_acquire)];
+    for (Axis axis : axes) {
+        if (gimbal::tryUpdatePosition(axis)) {
+            gimbal::updateFoc(axis, current.voltage[static_cast<unsigned>(axis)]);
+        }
+    }
+}

@@ -1,0 +1,8 @@
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:5:6:void gimbal::initializeSensors()	4	static
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:10:6:bool gimbal::beginMotorAlignment()	4	static
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:17:6:bool gimbal::finishMotorCalibration()	4	static
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:23:6:bool gimbal::tryStartImuRead(Imu)	16	static
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:29:6:void gimbal::onSensorDma(SensorDmaStream, DmaEvents)	16	static
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:35:15:gimbal::MotorCommands gimbal::calculateMotorCommands(unsigned int)	48	static
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:41:6:bool gimbal::tryUpdatePosition(Axis)	16	static
+/home/gligo/stm32-projects/gimbal/App/control_tasks.cpp:47:6:void gimbal::updateFoc(Axis, float)	16	static

@@ -1,0 +1,14 @@
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1679:22:void __NVIC_EnableIRQ(IRQn_Type)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1717:22:void __NVIC_DisableIRQ(IRQn_Type)	16	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:2488:26:uint32_t LL_DMA_IsEnabledIT_TC(DMA_TypeDef*, uint32_t)	24	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:2511:26:uint32_t LL_DMA_IsEnabledIT_HT(DMA_TypeDef*, uint32_t)	24	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:2534:26:uint32_t LL_DMA_IsEnabledIT_TE(DMA_TypeDef*, uint32_t)	24	static
+/home/gligo/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_exti.h:1168:22:void LL_EXTI_GenerateSWI_0_31(uint32_t)	16	static
+/usr/include/newlib/c++/14.2.1/bits/atomic_base.h:109:3:constexpr std::memory_order std::operator&(memory_order, __memory_order_modifier)	16	static
+/usr/include/newlib/c++/14.2.1/atomic:108:5:void std::atomic<bool>::store(bool, std::memory_order)	24	static
+/usr/include/newlib/c++/14.2.1/atomic:116:5:bool std::atomic<bool>::load(std::memory_order) const	24	static
+/home/gligo/stm32-projects/gimbal/App/sensor_events.cpp:27:6:void {anonymous}::servicePending(gimbal::Imu)	24	static
+/home/gligo/stm32-projects/gimbal/App/sensor_events.cpp:37:6:void App_InitSensorEvents()	8	static
+/home/gligo/stm32-projects/gimbal/App/sensor_events.cpp:55:6:void App_OnImu1Ready()	8	static
+/home/gligo/stm32-projects/gimbal/App/sensor_events.cpp:61:6:void App_OnImu2Ready()	8	static
+/home/gligo/stm32-projects/gimbal/App/sensor_events.cpp:67:6:void App_OnSensorDmaIrq(SensorDmaStream)	40	static
