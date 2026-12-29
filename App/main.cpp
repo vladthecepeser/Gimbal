@@ -3,10 +3,48 @@
 #include "main.h"
 #include <atomic>
 
+
+// Pins: setup in CubeMX. See .ioc for details.
+
+//Motor specifics
+const int polePairCount = 7;
+
+const float kpPitch = 0.5f;
+const float kiPitch = 0.1f;
+const float kdPitch = 0.05f;
+
+const float kpRoll = 0.5f;
+const float kiRoll = 0.1f;
+const float kdRoll = 0.05f;
+
+const float kpYaw = 0.5f;
+const float kiYaw = 0.1f;
+const float kdYaw = 0.05f;
+
+//Offsets
+int baseXGyroOffset = 0;
+int baseYGyroOffset = 0;
+int baseZGyroOffset = 0;
+int baseXAccelOffset = 0;
+int baseYAccelOffset = 0;
+int baseZAccelOffset = 0;
+
+int cameraXGyroOffset = 0;
+int cameraYGyroOffset = 0;
+int cameraZGyroOffset = 0;
+int cameraXAccelOffset = 0;
+int cameraYAccelOffset = 0;
+int cameraZAccelOffset = 0;
+
+
 namespace {
 
-using gimbal::Axis;
 constexpr Axis axes[] = {Axis::pitch, Axis::roll, Axis::yaw};
+
+Motor Motors[3] = {{'p', 7, Pitch_CH1_SetDutyCycle, Pitch_CH2_SetDutyCycle, Pitch_CH3_SetDutyCycle, pitchDirectionPin, &i2cPitch, kpPitch, kiPitch, kdPitch}, //pitch motor
+                      {'r', 7, Roll_CH1_SetDutyCycle, Roll_CH2_SetDutyCycle, Roll_CH3_SetDutyCycle, rollDirectionPin, &i2cRoll, kpRoll, kiRoll, kdRoll}, //roll
+                      {'y', 7, Yaw_CH1_SetDutyCycle, Yaw_CH2_SetDutyCycle, Yaw_CH3_SetDutyCycle, yawDirectionPin, &i2cYaw, kpYaw, kiYaw, kdYaw}}; //yaw
+    
 constexpr uint32_t alignmentMilliseconds = 500;
 volatile uint32_t mainTicks = 0;
 uint32_t servicedTick = 0;

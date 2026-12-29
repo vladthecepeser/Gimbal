@@ -47,11 +47,15 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     App/main.cpp
     App/control_tasks.cpp
     App/sensor_events.cpp
+    App/sensorDrivers/sensor_driver.cpp
+    App/sensorDrivers/ICM42688P.cpp
+    App/sensorDrivers/NCS32100.cpp
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     App
+    App/sensorDrivers
 )
 
 # Add project symbols (macros)

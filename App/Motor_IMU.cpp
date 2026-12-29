@@ -1,10 +1,11 @@
-#include <string>
+#include "ICM42688P.hpp"
+#include "control_tasks.hpp"
 
-using namespace std;
-
-class FOCMotor
+class Motor
 {
 private:
+
+    AS5600 encoder;
 
     void (*setPhaseA)(unsigned int);
     void (*setPhaseB)(unsigned int);
@@ -36,7 +37,7 @@ private:
     const float electModulo;
 
 public:
-    FOCMotor(const char& Role,
+    Motor(const char& Role,
         const int PolePairCount,
         void (*APhase)(unsigned int),
         void (*BPhase)(unsigned int),   
@@ -61,7 +62,6 @@ public:
     {
         encoder.begin(directionPin);  //  set direction pin.
         encoder.setDirection(AS5600_CLOCK_WISE);  //  default, just be explicit.
-
     }
 
     char getRole() const
@@ -183,4 +183,38 @@ public:
     float getPostition(){
         return(currentCumulativeTheta);
     }
+};
+
+
+class IMU {
+private:
+
+public:
+    IMU(
+        const char& Role,
+        TwoWire* Bus = &Wire)
+        : role(Role)
+    {
+        encoder.begin(directionPin);  //  set direction pin.
+        encoder.setDirection(AS5600_CLOCK_WISE);  //  default, just be explicit.
+
+    }
+
+    char getRole() const
+    {
+        return role;
+    }
+
+    bool tryStartImuRead()
+    {
+        // Start this IMU's nonblocking SPI transfer when its bus is available.
+        return false;
+    }
+
+    void onSensorDma(SensorDmaStream, DmaEvents)
+    {
+        // Handle errors, finish the transaction, then publish complete samples.
+        // A TX DMA completion alone does not establish that SPI is idle.
+    }
+
 };
