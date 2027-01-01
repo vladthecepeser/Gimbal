@@ -1,0 +1,26 @@
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:517:22:void LL_DMA_EnableChannel(DMA_TypeDef*, uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:539:22:void LL_DMA_DisableChannel(DMA_TypeDef*, uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:561:26:uint32_t LL_DMA_IsEnabledChannel(DMA_TypeDef*, uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:997:22:void LL_DMA_SetDataLength(DMA_TypeDef*, uint32_t, uint32_t)	32	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:1054:22:void LL_DMA_ConfigAddresses(DMA_TypeDef*, uint32_t, uint32_t, uint32_t, uint32_t)	32	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:2356:22:void LL_DMA_EnableIT_TC(DMA_TypeDef*, uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:2400:22:void LL_DMA_EnableIT_TE(DMA_TypeDef*, uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_dma.h:2488:26:uint32_t LL_DMA_IsEnabledIT_TC(DMA_TypeDef*, uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_usart.h:663:26:uint32_t LL_USART_IsEnabled(const USART_TypeDef*)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_usart.h:4120:22:void LL_USART_EnableDMAReq_RX(USART_TypeDef*)	40	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_usart.h:4131:22:void LL_USART_DisableDMAReq_RX(USART_TypeDef*)	40	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_usart.h:4153:22:void LL_USART_EnableDMAReq_TX(USART_TypeDef*)	40	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_usart.h:4164:22:void LL_USART_DisableDMAReq_TX(USART_TypeDef*)	40	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_usart.h:4223:26:uint32_t LL_USART_DMA_GetRegAddr(const USART_TypeDef*, uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_usart.h:4348:22:void LL_USART_RequestRxDataFlush(USART_TypeDef*)	16	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.hpp:33:14:bool NCS32100::Sample::valid() const	16	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:18:7:float {anonymous}::wrapPi(float)	16	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:29:20:constexpr uint32_t {anonymous}::channelFlag(uint32_t, uint32_t)	16	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:35:6:bool NCS32100::begin(USART_TypeDef*)	40	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:74:6:void NCS32100::stopDma()	24	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:84:6:bool NCS32100::tryStartRead(uint32_t)	24	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:118:6:void NCS32100::onDmaIrq()	32	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:136:6:void NCS32100::finishRead(Error)	64	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:158:17:NCS32100::Error NCS32100::decodeReply(Sample&) const	40	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:182:6:void NCS32100::updatePll(Sample&) const	24	static
+/home/vlad/stm32-projects/gimbal/App/sensorDrivers/NCS32100.cpp:195:18:NCS32100::Sample NCS32100::getSample() const	40	static

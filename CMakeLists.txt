@@ -42,15 +42,20 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined library search paths
 )
 
-# Add sources to executable
+# The encoder bring-up build uses the same CubeMX initialization and IRQs.
+option(GIMBAL_ENCODER_ONLY "Build the three encoder channels without motor/IMU control" ON)
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    App/main.cpp
-    App/control_tasks.cpp
-    App/sensor_events.cpp
-    App/sensorDrivers/sensor_driver.cpp
     App/sensorDrivers/ICM42688P.cpp
     App/sensorDrivers/NCS32100.cpp
+    App/encoders.cpp
 )
+if(NOT GIMBAL_ENCODER_ONLY)
+    target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+        App/main.cpp
+        App/sensor_events.cpp
+        App/Motor_IMU.cpp
+    )
+endif()
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE

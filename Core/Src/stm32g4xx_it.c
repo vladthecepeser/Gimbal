@@ -22,7 +22,6 @@
 #include "stm32g4xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "app.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -211,7 +210,6 @@ void EXTI3_IRQHandler(void)
   {
     LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_3);
     /* USER CODE BEGIN LL_EXTI_LINE_3 */
-    App_OnImu1Ready();
 
     /* USER CODE END LL_EXTI_LINE_3 */
   }
@@ -226,7 +224,6 @@ void EXTI3_IRQHandler(void)
 void DMA1_Channel1_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel1_IRQn 0 */
-  App_OnSensorDmaIrq(APP_SPI1_RX);
 
   /* USER CODE END DMA1_Channel1_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel1_IRQn 1 */
@@ -240,7 +237,6 @@ void DMA1_Channel1_IRQHandler(void)
 void DMA1_Channel2_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel2_IRQn 0 */
-  App_OnSensorDmaIrq(APP_SPI1_TX);
 
   /* USER CODE END DMA1_Channel2_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
@@ -254,7 +250,6 @@ void DMA1_Channel2_IRQHandler(void)
 void DMA1_Channel3_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel3_IRQn 0 */
-  App_OnSensorDmaIrq(APP_SPI2_RX);
 
   /* USER CODE END DMA1_Channel3_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel3_IRQn 1 */
@@ -268,7 +263,6 @@ void DMA1_Channel3_IRQHandler(void)
 void DMA1_Channel4_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel4_IRQn 0 */
-  App_OnSensorDmaIrq(APP_SPI2_TX);
 
   /* USER CODE END DMA1_Channel4_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel4_IRQn 1 */
@@ -282,7 +276,6 @@ void DMA1_Channel4_IRQHandler(void)
 void DMA1_Channel5_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel5_IRQn 0 */
-  App_OnSensorDmaIrq(APP_USART1_RX);
 
   /* USER CODE END DMA1_Channel5_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel5_IRQn 1 */
@@ -296,7 +289,6 @@ void DMA1_Channel5_IRQHandler(void)
 void DMA1_Channel6_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel6_IRQn 0 */
-  App_OnSensorDmaIrq(APP_USART1_TX);
 
   /* USER CODE END DMA1_Channel6_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel6_IRQn 1 */
@@ -310,12 +302,57 @@ void DMA1_Channel6_IRQHandler(void)
 void DMA1_Channel7_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel7_IRQn 0 */
-  App_OnSensorDmaIrq(APP_USART2_RX);
 
   /* USER CODE END DMA1_Channel7_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel7_IRQn 1 */
 
   /* USER CODE END DMA1_Channel7_IRQn 1 */
+}
+
+/**
+  * @brief This function handles TIM1 update interrupt and TIM16 global interrupt.
+  */
+void TIM1_UP_TIM16_IRQHandler(void)
+{
+  /* USER CODE BEGIN TIM1_UP_TIM16_IRQn 0 */
+
+  /* USER CODE END TIM1_UP_TIM16_IRQn 0 */
+  /* USER CODE BEGIN TIM1_UP_TIM16_IRQn 1 */
+
+  /* USER CODE END TIM1_UP_TIM16_IRQn 1 */
+}
+
+/**
+  * @brief This function handles TIM3 global interrupt.
+  */
+void TIM3_IRQHandler(void)
+{
+  /* USER CODE BEGIN TIM3_IRQn 0 */
+
+  /* Channel 1: 10 kHz (every 100 us) */
+  if (LL_TIM_IsActiveFlag_CC1(TIM3)) {
+      LL_TIM_ClearFlag_CC1(TIM3);
+      LL_TIM_OC_SetCompareCH1(TIM3, (uint16_t)(LL_TIM_OC_GetCompareCH1(TIM3) + 1000U));
+      // 10 kHz task here
+  }
+
+  // /* Channel 2: ~9 kHz (every 111.1 us) */
+  // if (LL_TIM_IsActiveFlag_CC2(TIM3)) {
+  //     LL_TIM_ClearFlag_CC2(TIM3);
+  //     LL_TIM_OC_SetCompareCH2(TIM3, (uint16_t)(LL_TIM_OC_GetCompareCH2(TIM3) + 1111U));
+  //     // 9 kHz task here
+  // }
+
+  /* Channel 3: 1 kHz (every 1000 us) */
+  if (LL_TIM_IsActiveFlag_CC3(TIM3)) {
+      LL_TIM_ClearFlag_CC3(TIM3);
+      LL_TIM_OC_SetCompareCH3(TIM3, (uint16_t)(LL_TIM_OC_GetCompareCH3(TIM3) + 10000U));
+      // 1 kHz task here
+  }
+  /* USER CODE END TIM3_IRQn 0 */
+  /* USER CODE BEGIN TIM3_IRQn 1 */
+
+  /* USER CODE END TIM3_IRQn 1 */
 }
 
 /**
@@ -395,7 +432,6 @@ void EXTI15_10_IRQHandler(void)
   {
     LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_12);
     /* USER CODE BEGIN LL_EXTI_LINE_12 */
-    App_OnImu2Ready();
 
     /* USER CODE END LL_EXTI_LINE_12 */
   }
@@ -418,46 +454,11 @@ void UART4_IRQHandler(void)
 }
 
 /**
-  * @brief This function handles TIM1 update and TIM16 global interrupts.
-  */
-void TIM1_UP_TIM16_IRQHandler(void)
-{
-  /* USER CODE BEGIN TIM1_UP_TIM16_IRQn 0 */
-  if (LL_TIM_IsEnabledIT_UPDATE(TIM1) && LL_TIM_IsActiveFlag_UPDATE(TIM1))
-  {
-    LL_TIM_ClearFlag_UPDATE(TIM1);
-    App_OnFocTick();
-  }
-  /* USER CODE END TIM1_UP_TIM16_IRQn 0 */
-  /* USER CODE BEGIN TIM1_UP_TIM16_IRQn 1 */
-
-  /* USER CODE END TIM1_UP_TIM16_IRQn 1 */
-}
-
-/**
-  * @brief This function handles TIM2 global interrupt.
-  */
-void TIM2_IRQHandler(void)
-{
-  /* USER CODE BEGIN TIM2_IRQn 0 */
-  if (LL_TIM_IsEnabledIT_UPDATE(TIM2) && LL_TIM_IsActiveFlag_UPDATE(TIM2))
-  {
-    LL_TIM_ClearFlag_UPDATE(TIM2);
-    App_OnMainTick();
-  }
-  /* USER CODE END TIM2_IRQn 0 */
-  /* USER CODE BEGIN TIM2_IRQn 1 */
-
-  /* USER CODE END TIM2_IRQn 1 */
-}
-
-/**
   * @brief This function handles DMA2 channel1 global interrupt.
   */
 void DMA2_Channel1_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA2_Channel1_IRQn 0 */
-  App_OnSensorDmaIrq(APP_USART3_RX);
 
   /* USER CODE END DMA2_Channel1_IRQn 0 */
   /* USER CODE BEGIN DMA2_Channel1_IRQn 1 */
@@ -471,7 +472,6 @@ void DMA2_Channel1_IRQHandler(void)
 void DMA2_Channel2_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA2_Channel2_IRQn 0 */
-  App_OnSensorDmaIrq(APP_USART3_TX);
 
   /* USER CODE END DMA2_Channel2_IRQn 0 */
   /* USER CODE BEGIN DMA2_Channel2_IRQn 1 */
@@ -511,7 +511,6 @@ void DMA2_Channel4_IRQHandler(void)
 void DMA1_Channel8_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel8_IRQn 0 */
-  App_OnSensorDmaIrq(APP_USART2_TX);
 
   /* USER CODE END DMA1_Channel8_IRQn 0 */
   /* USER CODE BEGIN DMA1_Channel8_IRQn 1 */

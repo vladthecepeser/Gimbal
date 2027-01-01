@@ -14,6 +14,7 @@ enable_language(C ASM)
 # STM32CubeMX generated symbols (macros)
 set(MX_Defines_Syms 
 	USE_FULL_LL_DRIVER 
+	USE_FULL_ASSERT=1U 
 	HSE_VALUE=8000000 
 	HSE_STARTUP_TIMEOUT=100 
 	LSE_STARTUP_TIMEOUT=5000 

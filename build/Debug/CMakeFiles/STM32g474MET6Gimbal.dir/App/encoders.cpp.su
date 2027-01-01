@@ -1,0 +1,11 @@
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1809:22:void __NVIC_SetPriority(IRQn_Type, uint32_t)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/CMSIS/Include/core_cm4.h:1831:26:uint32_t __NVIC_GetPriority(IRQn_Type)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:2023:22:void LL_TIM_EnableCounter(TIM_TypeDef*)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:2291:26:uint32_t LL_TIM_GetCounter(const TIM_TypeDef*)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:3217:22:void LL_TIM_OC_SetCompareCH1(TIM_TypeDef*, uint32_t)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:3318:26:uint32_t LL_TIM_OC_GetCompareCH1(const TIM_TypeDef*)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:5477:22:void LL_TIM_ClearFlag_CC1(TIM_TypeDef*)	16	static
+/home/vlad/stm32-projects/gimbal/cmake/stm32cubemx/../../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_tim.h:5954:22:void LL_TIM_EnableIT_CC1(TIM_TypeDef*)	16	static
+/home/vlad/stm32-projects/gimbal/App/encoders.cpp:14:6:void App_InitEncoders()	8	static
+/home/vlad/stm32-projects/gimbal/App/encoders.cpp:30:6:void App_OnEncoderTimer()	40	static
+/home/vlad/stm32-projects/gimbal/App/encoders.cpp:56:6:void App_OnEncoderDmaIrq(unsigned int)	16	static
